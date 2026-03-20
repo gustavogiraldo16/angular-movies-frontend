@@ -1,0 +1,66 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background-color: #1a1a1a;
+  border-bottom: 1px solid #333;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  .nav-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    a {
+      color: #fff;
+      text-decoration: none;
+      span { color: #d4af37; } // Dorado
+    }
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 2rem;
+
+    a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+      &.active { color: #d4af37; font-weight: 600; }
+      &:hover { color: #fff; }
+    }
+  }
+}
+
+.user-badge {
+  background: #2a2a2a;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: #d4af37;
+  border: 1px solid #444;
+}
+
+.btn-logout {
+  background: transparent;
+  color: #ff4d4d;
+  border: 1px solid #ff4d4d;
+  padding: 0.4rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+  &:hover { background: #ff4d4d; color: #fff; }
+}
+
+.btn-gold {
+  background: #d4af37 !important;
+  color: #000 !important;
+  padding: 0.5rem 1.2rem;
+  border-radius: 4px;
+  font-weight: bold;
+}

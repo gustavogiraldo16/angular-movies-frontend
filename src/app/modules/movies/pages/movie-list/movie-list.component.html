@@ -1,7 +1,7 @@
 <div class="movies-container">
   <header class="list-header">
     <h1>Catálogo de Películas</h1>
-    <button class="btn-add">Añadir Película</button>
+    <button class="btn-add" routerLink="/movies/new">Añadir Película</button>
   </header>
 
   @if (isLoading()) {
@@ -23,7 +23,7 @@
               }
             </div>
             <div class="card-actions">
-              <button class="btn-edit">Editar</button>
+              <button class="btn-edit" [routerLink]="['/movies/edit', movie.id]">Editar</button>
               <button class="btn-delete" (click)="onDelete(movie.id)">Eliminar</button>
             </div>
           </div>

@@ -1,0 +1,49 @@
+<div class="form-container">
+  <form [formGroup]="movieForm" (ngSubmit)="onSubmit()" class="movie-form card">
+    <h2>{{ isEditMode() ? 'Editar Película' : 'Nueva Película' }}</h2>
+
+    <div class="grid-form">
+      <div class="form-group">
+        <label>Título</label>
+        <input type="text" formControlName="title" placeholder="Ej: Inception">
+      </div>
+
+      <div class="form-group">
+        <label>Año</label>
+        <input type="number" formControlName="year">
+      </div>
+
+      <div class="form-group">
+        <label>Director</label>
+        <input type="text" formControlName="director">
+      </div>
+
+      <div class="form-group">
+        <label>Duración (min)</label>
+        <input type="number" formControlName="duration">
+      </div>
+
+      <div class="form-group full-width">
+        <label>URL del Póster</label>
+        <input type="text" formControlName="poster" placeholder="https://...">
+      </div>
+
+      <div class="form-group">
+        <label>Calificación (0-10)</label>
+        <input type="number" step="0.1" formControlName="rate">
+      </div>
+
+      <div class="form-group">
+        <label>Géneros (separados por coma)</label>
+        <input type="text" formControlName="genre" placeholder="Sci-Fi, Action">
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" routerLink="/movies">Cancelar</button>
+      <button type="submit" class="btn-save" [disabled]="movieForm.invalid">
+        {{ isEditMode() ? 'Guardar Cambios' : 'Crear Película' }}
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,131 @@
+.movies-container {
+  padding: 2rem 5%;
+  background-color: #121212;
+  min-height: calc(100vh - 70px); // Ajuste por la altura del navbar
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+
+  h1 {
+    color: #fff;
+    font-size: 1.8rem;
+    border-left: 4px solid #d4af37;
+    padding-left: 1rem;
+  }
+}
+
+.btn-add {
+  background: #d4af37;
+  color: #000;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+  &:hover { transform: scale(1.05); }
+}
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.movie-card {
+  background: #1e1e1e;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #333;
+  transition: translateY 0.3s, box-shadow 0.3s;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    border-color: #d4af37;
+  }
+
+  .card-poster {
+    position: relative;
+    height: 400px;
+    img { width: 100%; height: 100%; object-fit: cover; }
+
+    .rate {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(212, 175, 55, 0.9); // Dorado con opacidad
+      color: #000;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+  }
+
+  .card-content {
+    padding: 1.2rem;
+
+    h3 { margin: 0 0 0.5rem 0; color: #fff; font-size: 1.1rem; }
+    p { color: #aaa; font-size: 0.85rem; margin-bottom: 1rem; }
+  }
+}
+
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+
+  .genre-tag {
+    background: #2a2a2a;
+    color: #d4af37;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    text-transform: uppercase;
+    border: 1px solid #444;
+  }
+}
+
+.card-actions {
+  display: flex;
+  gap: 1rem;
+  border-top: 1px solid #333;
+  padding-top: 1rem;
+
+  button {
+    flex: 1;
+    padding: 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .btn-edit {
+    background: transparent;
+    border: 1px solid #ccc;
+    color: #ccc;
+    &:hover { border-color: #fff; color: #fff; }
+  }
+
+  .btn-delete {
+    background: rgba(255, 77, 77, 0.1);
+    border: 1px solid #ff4d4d;
+    color: #ff4d4d;
+    &:hover { background: #ff4d4d; color: #fff; }
+  }
+}
+
+.loader, .empty-msg {
+  text-align: center;
+  color: #aaa;
+  padding: 3rem;
+  font-style: italic;
+}

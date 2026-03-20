@@ -1,0 +1,36 @@
+<div class="movies-container">
+  <header class="list-header">
+    <h1>Catálogo de Películas</h1>
+    <button class="btn-add">Añadir Película</button>
+  </header>
+
+  @if (isLoading()) {
+    <div class="loader">Cargando catálogo...</div>
+  } @else {
+    <div class="movies-grid">
+      @for (movie of movies(); track movie.id) {
+        <article class="movie-card">
+          <div class="card-poster">
+            <img [src]="movie.poster || 'assets/no-poster.png'" [alt]="movie.title">
+            <span class="rate">{{ movie.rate }}</span>
+          </div>
+          <div class="card-content">
+            <h3>{{ movie.title }}</h3>
+            <p>{{ movie.year }} • {{ movie.director }}</p>
+            <div class="genres">
+              @for (g of movie.genre; track g) {
+                <span class="genre-tag">{{ g }}</span>
+              }
+            </div>
+            <div class="card-actions">
+              <button class="btn-edit">Editar</button>
+              <button class="btn-delete" (click)="onDelete(movie.id)">Eliminar</button>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <p class="empty-msg">No hay películas registradas en la base de datos.</p>
+      }
+    </div>
+  }
+</div>
